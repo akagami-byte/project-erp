@@ -17,7 +17,7 @@ class IzinController extends Controller
     {
         $user = $request->user();
 
-        if ($user->role === 'hr') {
+        if (strtolower($user->role) === 'hr') {
             $izins = Izin::with('user:id,nama,nip,departemen,divisi')
                 ->orderByDesc('created_at')
                 ->get();
@@ -38,7 +38,7 @@ class IzinController extends Controller
         $user = $request->user();
         $izin = Izin::with('user:id,nama,nip,departemen,divisi')->findOrFail($id);
 
-        if ($user->role !== 'hr' && $izin->user_id !== $user->id) {
+        if (strtolower($user->role) !== 'hr' && $izin->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
@@ -75,7 +75,7 @@ class IzinController extends Controller
         $user = $request->user();
         $izin = Izin::findOrFail($id);
 
-        if ($user->role !== 'hr' && $izin->user_id !== $user->id) {
+        if (strtolower($user->role) !== 'hr' && $izin->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
@@ -96,7 +96,7 @@ class IzinController extends Controller
      */
     public function approve(Request $request, $id)
     {
-        if ($request->user()->role !== 'hr') {
+        if (strtolower($request->user()->role) !== 'hr') {
             return response()->json(['message' => 'Unauthorized. HR only.'], 403);
         }
 

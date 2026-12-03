@@ -16,7 +16,7 @@ class AbsensiController extends Controller
             ->orderByDesc('tanggal')
             ->orderByDesc('created_at');
 
-        if ($user->role !== 'hr') {
+        if (strtolower($user->role) !== 'hr') {
             $query->where('user_id', $user->id);
         }
 
@@ -24,7 +24,7 @@ class AbsensiController extends Controller
         if ($request->has('tanggal')) {
             $query->whereDate('tanggal', $request->tanggal);
         }
-        if ($request->has('user_id') && $user->role === 'hr') {
+        if ($request->has('user_id') && strtolower($user->role) === 'hr') {
             $query->where('user_id', $request->user_id);
         }
 
@@ -36,7 +36,7 @@ class AbsensiController extends Controller
         $user    = $request->user();
         $absensi = Absensi::with('user:id,nama,nip,departemen,divisi')->findOrFail($id);
 
-        if ($user->role !== 'hr' && $absensi->user_id !== $user->id) {
+        if (strtolower($user->role) !== 'hr' && $absensi->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
@@ -76,7 +76,7 @@ class AbsensiController extends Controller
         $user    = $request->user();
         $absensi = Absensi::findOrFail($id);
 
-        if ($user->role !== 'hr' && $absensi->user_id !== $user->id) {
+        if (strtolower($user->role) !== 'hr' && $absensi->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 

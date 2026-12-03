@@ -13,7 +13,7 @@ class PenggajianController extends Controller
     {
         $user = $request->user();
 
-        if ($user->role === 'hr') {
+        if (strtolower($user->role) === 'hr') {
             $penggajians = Penggajian::with('user:id,nama,nip,departemen,divisi')
                 ->orderByDesc('created_at')
                 ->get();
@@ -31,7 +31,7 @@ class PenggajianController extends Controller
         $user       = $request->user();
         $penggajian = Penggajian::with('user:id,nama,nip,departemen,divisi')->findOrFail($id);
 
-        if ($user->role !== 'hr' && $penggajian->user_id !== $user->id) {
+        if (strtolower($user->role) !== 'hr' && $penggajian->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
@@ -43,7 +43,7 @@ class PenggajianController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->role !== 'hr') {
+        if (strtolower($request->user()->role) !== 'hr') {
             return response()->json(['message' => 'Unauthorized. HR only.'], 403);
         }
 
@@ -68,7 +68,7 @@ class PenggajianController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->role !== 'hr') {
+        if (strtolower($request->user()->role) !== 'hr') {
             return response()->json(['message' => 'Unauthorized. HR only.'], 403);
         }
 

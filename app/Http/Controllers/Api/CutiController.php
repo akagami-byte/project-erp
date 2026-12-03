@@ -12,7 +12,7 @@ class CutiController extends Controller
     {
         $user = $request->user();
 
-        if ($user->role === 'hr') {
+        if (strtolower($user->role) === 'hr') {
             $cutis = Cuti::with('user:id,nama,nip,departemen,divisi')
                 ->orderByDesc('created_at')
                 ->get();
@@ -30,7 +30,7 @@ class CutiController extends Controller
         $user = $request->user();
         $cuti = Cuti::with('user:id,nama,nip,departemen,divisi')->findOrFail($id);
 
-        if ($user->role !== 'hr' && $cuti->user_id !== $user->id) {
+        if (strtolower($user->role) !== 'hr' && $cuti->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
@@ -63,7 +63,7 @@ class CutiController extends Controller
         $user = $request->user();
         $cuti = Cuti::findOrFail($id);
 
-        if ($user->role !== 'hr' && $cuti->user_id !== $user->id) {
+        if (strtolower($user->role) !== 'hr' && $cuti->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
@@ -81,7 +81,7 @@ class CutiController extends Controller
 
     public function approve(Request $request, $id)
     {
-        if ($request->user()->role !== 'hr') {
+        if (strtolower($request->user()->role) !== 'hr') {
             return response()->json(['message' => 'Unauthorized. HR only.'], 403);
         }
 
