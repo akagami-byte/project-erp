@@ -3,8 +3,7 @@
   "experimentalServices": {
     "web": {
       "entrypoint": "Dockerfile",
-      "routePrefix": "/",
-      "port": 8000
+      "routePrefix": "/"
     }
   }
 }
